@@ -1,0 +1,250 @@
+
+<main class="main-content">
+
+  <!-- Header -->
+  <header class="topbar">
+
+    <div>
+      <h2>Menu Management</h2>
+      <p>Manage your restaurant food items and prices.</p>
+    </div>
+
+    <button class="add-button" (click)="openAddForm()">
+      + Add Food Item
+    </button>
+
+  </header>
+
+
+  <section class="menu-page">
+
+    <!-- Summary Cards -->
+    <div class="menu-summary">
+
+      <div class="summary-card">
+        <span>Total Food Items</span>
+        <h2>{{ menuItems.length }}</h2>
+      </div>
+
+      <div class="summary-card">
+        <span>Available Items</span>
+        <h2>{{ availableCount }}</h2>
+      </div>
+
+      <div class="summary-card">
+        <span>Categories</span>
+        <h2>{{ categories.length }}</h2>
+      </div>
+
+    </div>
+
+
+    <!-- Search and Filter -->
+    <div class="menu-toolbar">
+
+      <input
+        type="text"
+        placeholder="Search food items..."
+        [(ngModel)]="searchText">
+
+      <select [(ngModel)]="selectedCategory">
+
+        <option value="All">All Categories</option>
+
+        @for (category of categories; track category) {
+          <option [value]="category">
+            {{ category }}
+          </option>
+        }
+
+      </select>
+
+    </div>
+
+
+    <!-- Food Items -->
+    <div class="section-title">
+      <h3>Restaurant Food Menu</h3>
+      <span>{{ filteredItems.length }} items found</span>
+    </div>
+
+
+    <div class="food-grid">
+
+      @for (item of filteredItems; track item.id) {
+
+        <div class="food-card">
+
+          <div class="food-image">
+            🍽️
+          </div>
+
+          <div class="food-details">
+
+            <div class="food-heading">
+
+              <h3>{{ item.name }}</h3>
+
+              <span
+                class="availability"
+                [class.unavailable]="!item.available">
+                {{ item.available ? 'Available' : 'Unavailable' }}
+              </span>
+
+            </div>
+
+            <span class="food-category">
+              {{ item.category }}
+            </span>
+
+            <p>{{ item.description }}</p>
+
+            <div class="food-bottom">
+
+              <strong>₹{{ item.price }}</strong>
+
+              <div class="food-actions">
+
+                <button
+                  class="edit-button"
+                  (click)="editItem(item)">
+                  Edit
+                </button>
+
+                <button
+                  class="delete-button"
+                  (click)="deleteItem(item.id)">
+                  Delete
+                </button>
+
+              </div>
+
+            </div>
+
+            <button
+              class="availability-button"
+              (click)="toggleAvailability(item)">
+
+              {{ item.available
+                ? 'Mark Unavailable'
+                : 'Mark Available' }}
+
+            </button>
+
+          </div>
+
+        </div>
+
+      } @empty {
+
+        <div class="empty-state">
+          <h3>No food items found</h3>
+          <p>Try another search or add a new food item.</p>
+        </div>
+
+      }
+
+    </div>
+
+  </section>
+
+</main>
+
+
+<!-- Add / Edit Food Modal -->
+@if (showForm) {
+
+  <div class="modal-overlay">
+
+    <div class="food-modal">
+
+      <div class="modal-header">
+
+        <h2>{{ isEditing ? 'Edit Food Item' : 'Add Food Item' }}</h2>
+
+        <button class="close-button" (click)="closeForm()">
+          ×
+        </button>
+
+      </div>
+
+
+      <form (ngSubmit)="saveItem()">
+
+        <label>Food Name *</label>
+
+        <input
+          type="text"
+          name="name"
+          [(ngModel)]="newItem.name"
+          placeholder="Enter food name"
+          required>
+
+
+        <label>Category *</label>
+
+        <select
+          name="category"
+          [(ngModel)]="newItem.category"
+          required>
+
+          @for (category of categories; track category) {
+            <option [value]="category">
+              {{ category }}
+            </option>
+          }
+
+        </select>
+
+
+        <label>Price (₹) *</label>
+
+        <input
+          type="number"
+          name="price"
+          [(ngModel)]="newItem.price"
+          placeholder="Enter price"
+          min="1"
+          required>
+
+
+        <label>Description</label>
+
+        <textarea
+          name="description"
+          [(ngModel)]="newItem.description"
+          placeholder="Enter food description">
+        </textarea>
+
+
+        <label class="availability-label">
+          <input
+            type="checkbox"
+            name="available"
+            [(ngModel)]="newItem.available">
+          Food is available
+        </label>
+
+
+        <div class="modal-actions">
+
+          <button
+            type="button"
+            class="cancel-button"
+            (click)="closeForm()">
+            Cancel
+          </button>
+
+          <button type="submit" class="save-button">
+            {{ isEditing ? 'Update Item' : 'Save Item' }}
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+
+}

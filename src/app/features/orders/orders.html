@@ -1,0 +1,806 @@
+<!-- <div class="orders-page">
+
+  <div class="orders-header">
+    <div>
+      <h1>Orders & Billing</h1>
+      <p>Manage restaurant orders and customer bills.</p>
+    </div>
+
+    <button class="new-order-btn">
+      + Create New Order
+    </button>
+  </div>
+
+  <div class="order-summary">
+
+    <div class="summary-card">
+      <p>Total Orders</p>
+      <h2>0</h2>
+    </div>
+
+    <div class="summary-card">
+      <p>Pending</p>
+      <h2>0</h2>
+    </div>
+
+    <div class="summary-card">
+      <p>Preparing</p>
+      <h2>0</h2>
+    </div>
+
+    <div class="summary-card">
+      <p>Completed</p>
+      <h2>0</h2>
+    </div>
+
+  </div>
+
+  <div class="orders-container">
+
+    <div class="orders-title">
+      <h2>Restaurant Orders</h2>
+      <span>0 orders found</span>
+    </div>
+
+    <div class="orders-empty">
+      <div class="empty-icon">🧾</div>
+      <h3>No Orders Yet</h3>
+      <p>Create your first restaurant order to get started.</p>
+
+      <button class="new-order-btn">
+        + Create New Order
+      </button>
+    </div>
+
+  </div>
+
+</div>
+ -->
+
+
+
+<!-- <div class="orders-page"> -->
+
+  <!-- Orders Header -->
+  <!-- <div class="orders-header">
+    <div>
+      <h1>Orders & Billing</h1>
+      <p>Manage restaurant orders and customer bills.</p>
+    </div>
+
+    <button class="new-order-btn">
+      + Create New Order
+    </button>
+  </div> -->
+
+  <!-- Order Summary -->
+  <!-- <div class="order-summary">
+
+    <div class="summary-card">
+      <p>Total Orders</p>
+      <h2>0</h2>
+    </div>
+
+    <div class="summary-card">
+      <p>Pending</p>
+      <h2>0</h2>
+    </div>
+
+    <div class="summary-card">
+      <p>Preparing</p>
+      <h2>0</h2>
+    </div>
+
+    <div class="summary-card">
+      <p>Completed</p>
+      <h2>0</h2>
+    </div>
+
+  </div> -->
+
+  <!-- Restaurant Orders -->
+  <!-- <div class="orders-container">
+
+    <div class="orders-title">
+      <h2>Restaurant Orders</h2>
+      <span>0 orders found</span>
+    </div>
+
+    <div class="orders-empty">
+      <div class="empty-icon">🧾</div>
+
+      <h3>No Orders Yet</h3>
+
+      <p>Create your first restaurant order to get started.</p>
+
+      <button class="new-order-btn">
+        + Create New Order
+      </button>
+    </div>
+
+  </div> -->
+
+  <!-- Available Menu Items -->
+  <!-- <div class="orders-container">
+
+    <div class="orders-title">
+      <h2>Available Menu Items</h2>
+
+      <span>{{ menuItems.length }} items found</span>
+    </div> -->
+
+    <!-- <div class="menu-list">
+
+      @for (item of menuItems; track item.name) {
+
+        <div class="summary-card">
+          <h3>{{ item.name }}</h3>
+
+          <p>Price: ₹{{ item.price }}</p>
+        </div>
+
+      } @empty {
+
+        <p>No menu items available.</p>
+
+      }
+
+    </div>
+
+  </div>
+
+</div> -->
+
+
+<div class="orders-page">
+
+  <!-- Orders Header -->
+  <div class="orders-header">
+    <div>
+      <h1>Orders & Billing</h1>
+      <p>Manage restaurant orders and customer bills.</p>
+    </div>
+
+   <button
+  class="new-order-btn"
+  type="button"
+  (click)="scrollToOrderForm()">
+  + Create New Order
+</button>
+  </div>
+
+  <!-- Order Summary -->
+  <!-- <div class="order-summary">
+    <div class="summary-card">
+      <p>Total Orders</p>
+      <h2>0</h2>
+    </div>
+
+    <div class="summary-card">
+      <p>Pending</p>
+      <h2>0</h2>
+    </div>
+
+    <div class="summary-card">
+      <p>Preparing</p>
+      <h2>0</h2>
+    </div>
+
+    <div class="summary-card">
+      <p>Completed</p>
+      <h2>0</h2>
+    </div>
+  </div> -->
+
+
+<!-- Order Summary -->
+<div class="order-summary">
+
+  <div class="summary-card">
+    <p>Total Orders</p>
+    <h2>{{ orders.length }}</h2>
+  </div>
+
+  <div class="summary-card">
+    <p>Pending</p>
+    <h2>{{ pendingOrders }}</h2>
+  </div>
+
+  <div class="summary-card">
+    <p>Preparing</p>
+    <h2>{{ preparingOrders }}</h2>
+  </div>
+
+  <div class="summary-card">
+    <p>Completed</p>
+    <h2>{{ completedOrders }}</h2>
+  </div>
+
+</div>
+
+  <!-- Restaurant Orders -->
+  <!-- <div class="orders-container">
+    <div class="orders-title">
+      <h2>Restaurant Orders</h2>
+      <span>0 orders found</span>
+    </div>
+
+    <div class="orders-empty">
+      <div class="empty-icon">🧾</div>
+      <h3>No Orders Yet</h3>
+      <p>Create your first restaurant order to get started.</p>
+
+      <button class="new-order-btn">
+        + Create New Order
+      </button>
+    </div>
+  </div> -->
+
+
+<!-- Restaurant Orders -->
+<div class="orders-container">
+
+  <div class="orders-title">
+    <h2>Restaurant Orders</h2>
+    <span>{{ orders.length }} orders found</span>
+  </div>
+
+  @if (orders.length > 0) {
+
+    <div class="restaurant-order-list">
+
+      @for (order of orders; track order.id) {
+
+        <div class="restaurant-order-card">
+          <div class="restaurant-order-header">
+
+  <div>
+    <h3>Order #{{ order.id }}</h3>
+    <p>{{ order.date | date:'dd MMM yyyy, hh:mm a' }}</p>
+  </div>
+
+  <div class="order-header-actions">
+
+    <span class="order-status"
+      [class]="'order-status status-' + order.status.toLowerCase()">
+      {{ order.status }}
+    </span>
+
+    <button
+      type="button"
+      class="view-details-btn"
+      (click)="toggleOrderDetails(order.id)">
+      {{ expandedOrderId === order.id ? 'Hide Details ↑' : 'View Details ↓' }}
+    </button>
+
+      <button
+    type="button"
+    class="delete-order-btn"
+    title="Delete Order"
+    (click)="deleteOrder(order)">
+    🗑️
+  </button>
+
+  </div>
+
+</div>
+@if (expandedOrderId === order.id) {
+
+
+          <!-- <div class="restaurant-order-header">
+
+            <div>
+              <h3>Order #{{ order.id }}</h3>
+              <p>{{ order.date }}</p>
+            </div>
+
+            <span class="order-status" [class]="
+              'order-status status-' + order.status.toLowerCase()
+            ">
+              {{ order.status }}
+            </span>
+
+          </div> -->
+
+          <div class="order-information">
+
+            <p><strong>Order Type:</strong> {{ order.orderType }}</p>
+
+            @if (order.tableNumber !== null) {
+              <p><strong>Table:</strong> {{ order.tableNumber }}</p>
+            }
+
+            @if (order.customerName) {
+              <p><strong>Customer:</strong> {{ order.customerName }}</p>
+            }
+
+            @if (order.customerPhone) {
+              <p><strong>Phone:</strong> {{ order.customerPhone }}</p>
+            }
+
+          </div>
+
+          <div class="ordered-food-items">
+
+            <h4>Ordered Items</h4>
+
+            @for (item of order.items; track item.id) {
+              <div class="ordered-food-row">
+                <span>{{ item.name }} × {{ item.quantity }}</span>
+                <strong>₹{{ item.price * item.quantity }}</strong>
+              </div>
+            }
+
+          </div>
+
+          <!-- <div class="restaurant-order-footer">
+
+
+            <div>
+              <span>Total Amount</span>
+              <h3>₹{{ order.total }}</h3>
+            </div>
+
+            <div class="status-control">
+              <label>Update Status</label>
+
+              <select [(ngModel)]="order.status">
+                <option value="Pending">Pending</option>
+                <option value="Preparing">Preparing</option>
+                <option value="Ready">Ready</option>
+                <option value="Completed">Completed</option>
+                <option value="Cancelled">Cancelled</option>
+              </select>
+            </div>
+
+          </div> -->
+
+          <div class="restaurant-order-footer">
+
+  <div class="saved-bill-summary">
+
+    <h4>Bill Summary</h4>
+
+    <div>
+      <span>Food Subtotal</span>
+      <strong>₹{{ order.subtotal.toFixed(2) }}</strong>
+    </div>
+
+    <div>
+      <span>Discount</span>
+      <strong>- ₹{{ order.discount.toFixed(2) }}</strong>
+    </div>
+
+    <div>
+      <span>Packaging</span>
+      <strong>₹{{ order.packagingCharge.toFixed(2) }}</strong>
+    </div>
+
+    <div>
+      <span>GST ({{ order.gstRate }}%)</span>
+      <strong>₹{{ order.gstAmount.toFixed(2) }}</strong>
+    </div>
+
+    <div class="grand-total">
+      <h3>Grand Total</h3>
+      <h2>₹{{ order.total.toFixed(2) }}</h2>
+    </div>
+
+    <p><strong>Payment:</strong> {{ order.paymentMethod }}</p>
+
+  </div>
+
+  <div class="order-actions-right">
+
+    <button
+      type="button"
+      class="a4-print-btn"
+      (click)="printBill(order, 'a4')">
+      Print A4 Bill
+    </button>
+
+    <div class="status-control">
+      <label>Update Status</label>
+
+      <select
+        [ngModel]="order.status"
+        (ngModelChange)="updateOrderStatus(order, $event)">
+
+        <option value="Pending">Pending</option>
+        <option value="Preparing">Preparing</option>
+        <option value="Ready">Ready</option>
+        <option value="Completed">Completed</option>
+        <option value="Cancelled">Cancelled</option>
+
+      </select>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- <div class="restaurant-order-footer">
+
+  <div class="saved-bill-summary">
+
+    <h4>Bill Summary</h4>
+
+    <div>
+      <span>Food Subtotal</span>
+      <strong>₹{{ order.subtotal.toFixed(2) }}</strong>
+    </div>
+
+    <div>
+      <span>Discount</span>
+      <strong>- ₹{{ order.discount.toFixed(2) }}</strong>
+    </div>
+
+    <div>
+      <span>Packaging</span>
+      <strong>₹{{ order.packagingCharge.toFixed(2) }}</strong>
+    </div>
+
+    <div>
+      <span>GST ({{ order.gstRate }}%)</span>
+      <strong>₹{{ order.gstAmount.toFixed(2) }}</strong>
+    </div>
+
+    <div class="grand-total">
+      <h3>Grand Total</h3>
+      <h2>₹{{ order.total.toFixed(2) }}</h2>
+    </div>
+
+    <p><strong>Payment:</strong> {{ order.paymentMethod }}</p>
+
+  </div>
+
+  <div class="print-actions">
+  <button type="button" (click)="printBill(order, 'thermal')">
+    Print Thermal Bill
+  </button>
+
+  <button type="button" (click)="printBill(order, 'a4')">
+    Print A4 Bill
+  </button>
+</div>
+<div class="status-control">
+  <label>Update Status</label>
+
+  <select
+    [ngModel]="order.status"
+    (ngModelChange)="updateOrderStatus(order, $event)">
+
+    <option value="Pending">Pending</option>
+    <option value="Preparing">Preparing</option>
+    <option value="Ready">Ready</option>
+    <option value="Completed">Completed</option>
+    <option value="Cancelled">Cancelled</option>
+
+  </select>
+</div>
+
+</div> -->
+
+}
+        </div>
+
+      }
+
+    </div>
+
+  } @else {
+
+    <div class="orders-empty">
+      <div class="empty-icon">🧾</div>
+      <h3>No Orders Yet</h3>
+      <p>Create your first restaurant order to get started.</p>
+    </div>
+
+  }
+
+</div>
+
+  <!-- Available Menu Items -->
+  <div class="orders-container" id="order-form">
+
+    <div class="orders-title">
+      <h2>Available Menu Items</h2>
+      <span>{{ availableMenuItems.length }} items found</span>
+    </div>
+
+    <div class="menu-list">
+
+      @for (item of availableMenuItems; track item.id) {
+        <div class="summary-card menu-order-card">
+
+          <div>
+            <h3>{{ item.name }}</h3>
+            <p>Price: ₹{{ item.price }}</p>
+          </div>
+
+          <button
+            class="add-to-cart-btn"
+            (click)="addToCart(item)">
+            + Add
+          </button>
+
+        </div>
+      } @empty {
+        <p>No available menu items found.</p>
+      }
+
+    </div>
+  </div>
+
+  <!-- Order Cart -->
+
+<!-- Current Order -->
+<!-- <div class="orders-container"> -->
+
+<div class="orders-container menu-items-container">
+
+  <div class="orders-title">
+    <h2>Current Order</h2>
+    <span>{{ cartItems.length }} items</span>
+  </div>
+
+  @if (cartItems.length > 0) {
+
+    <div class="cart-list">
+
+      @for (item of cartItems; track item.id) {
+
+        <div class="cart-item">
+
+          <div class="cart-item-details">
+            <h3>{{ item.name }}</h3>
+            <p>₹{{ item.price }} × {{ item.quantity }}</p>
+            <strong>₹{{ item.price * item.quantity }}</strong>
+          </div>
+
+          <div class="quantity-controls">
+            <button (click)="decreaseQuantity(item)">−</button>
+
+            <span>{{ item.quantity }}</span>
+
+            <button (click)="increaseQuantity(item)">+</button>
+
+            <button
+              class="remove-btn"
+              (click)="removeFromCart(item)">
+              🗑️
+            </button>
+          </div>
+
+        </div>
+
+      }
+
+    </div>
+
+    <div class="cart-total">
+      <h3>Subtotal</h3>
+      <h2>₹{{ subtotal }}</h2>
+    </div>
+
+  } @else {
+
+    <div class="orders-empty">
+      <div class="empty-icon">🛒</div>
+      <h3>Your cart is empty</h3>
+      <p>Add food items from the available menu.</p>
+    </div>
+
+  }
+
+  <!-- Customer and Order Details -->
+  <div class="order-details">
+
+    <h2>Customer & Order Details</h2>
+
+    <div class="form-group">
+      <label>Order Type</label>
+
+      <select [(ngModel)]="orderType">
+        <option value="Dine-in">Dine-in</option>
+        <option value="Takeaway">Takeaway</option>
+        <option value="Delivery">Delivery</option>
+      </select>
+    </div>
+
+    @if (orderType === 'Dine-in') {
+      <div class="form-group">
+        <label>Table Number *</label>
+
+        <input
+          type="number"
+          [(ngModel)]="tableNumber"
+          placeholder="Enter table number"
+          min="1">
+      </div>
+    }
+
+    <div class="form-group">
+      <label>Customer Name (Optional)</label>
+
+      <input
+        type="text"
+        [(ngModel)]="customerName"
+        placeholder="Enter customer name">
+    </div>
+
+    <div class="form-group">
+      <label>Customer Phone (Optional)</label>
+
+      <input
+        type="tel"
+        [(ngModel)]="customerPhone"
+        placeholder="Enter phone number">
+    </div>
+
+
+<!-- Billing Details -->
+<div class="billing-section">
+
+  <h2>Billing Details</h2>
+
+  <!-- GST Configuration -->
+  <div class="form-group">
+    <label>GST Rate (%)</label>
+    <input
+      type="number"
+      [(ngModel)]="gstRate"
+      min="0"
+      max="100">
+  </div>
+
+  <!-- Packaging Charge -->
+  <div class="form-group">
+    <label>Packaging Charge (₹)</label>
+    <input
+      type="number"
+      [(ngModel)]="packagingRate"
+      min="0">
+    <small>
+      Applied only to Takeaway and Delivery orders.
+    </small>
+  </div>
+
+  <!-- Discount Type -->
+  <div class="form-group">
+    <label>Discount Type</label>
+    <select [(ngModel)]="discountType">
+      <option value="fixed">Fixed Amount (₹)</option>
+      <option value="percentage">Percentage (%)</option>
+    </select>
+  </div>
+
+  <!-- Discount Value -->
+  <div class="form-group">
+    <label>Discount Value</label>
+    <input
+      type="number"
+      [(ngModel)]="discountValue"
+      min="0"
+      [max]="discountType === 'percentage' ? 100 : subtotal">
+  </div>
+
+  <!-- Payment Method -->
+  <div class="form-group">
+    <label>Payment Method</label>
+    <select [(ngModel)]="paymentMethod">
+      <option value="Cash">Cash</option>
+      <option value="UPI">UPI</option>
+      <option value="Card">Card</option>
+    </select>
+  </div>
+
+  <!-- Bill Summary -->
+  <div class="bill-summary">
+
+    <div>
+      <span>Food Subtotal</span>
+      <strong>₹{{ subtotal.toFixed(2) }}</strong>
+    </div>
+
+    <div>
+      <span>Discount</span>
+      <strong>- ₹{{ discountAmount.toFixed(2) }}</strong>
+    </div>
+
+    <div>
+      <span>Packaging Charge</span>
+      <strong>₹{{ packagingCharge.toFixed(2) }}</strong>
+    </div>
+
+    <div>
+      <span>Taxable Amount</span>
+      <strong>₹{{ taxableAmount.toFixed(2) }}</strong>
+    </div>
+
+    <div>
+      <span>GST ({{ gstRate }}%)</span>
+      <strong>₹{{ gstAmount.toFixed(2) }}</strong>
+    </div>
+
+    <div class="grand-total">
+      <h3>Grand Total</h3>
+      <h2>₹{{ grandTotal.toFixed(2) }}</h2>
+    </div>
+
+  </div>
+
+</div>
+
+
+    <button
+      class="place-order-btn"
+      (click)="placeOrder()"
+      [disabled]="cartItems.length === 0">
+      Place Order
+    </button>
+
+  </div>
+
+</div>
+
+  <!-- <div class="orders-container">
+
+    <div class="orders-title">
+      <h2>Current Order</h2>
+      <span>{{ cartItems.length }} items</span>
+      
+    </div>
+
+    @if (cartItems.length > 0) {
+
+      <div class="cart-list">
+
+        @for (item of cartItems; track item.id) {
+
+          <div class="cart-item">
+
+            <div class="cart-item-details">
+              <h3>{{ item.name }}</h3>
+              <p>₹{{ item.price }} × {{ item.quantity }}</p>
+              <strong>₹{{ item.price * item.quantity }}</strong>
+            </div>
+
+            <div class="quantity-controls">
+              <button (click)="decreaseQuantity(item)">−</button>
+
+              <span>{{ item.quantity }}</span>
+
+              <button (click)="increaseQuantity(item)">+</button>
+
+              <button
+                class="remove-btn"
+                (click)="removeFromCart(item)">
+                🗑️
+              </button>
+            </div>
+
+          </div>
+
+        }
+
+      </div>
+
+      <div class="cart-total">
+        <h3>Subtotal</h3>
+        <h2>₹{{ subtotal }}</h2>
+      </div>
+
+    } @else {
+
+      <div class="orders-empty">
+        <div class="empty-icon">🛒</div>
+        <h3>Your cart is empty</h3>
+        <p>Add food items from the available menu.</p>
+      </div>
+
+    }
+
+  </div> -->
+
+</div>

@@ -1,0 +1,255 @@
+<!-- <p>inventory works!</p> -->
+
+
+<div class="inventory-page">
+
+  <div class="inventory-header">
+    <div>
+      <h2>Inventory Management</h2>
+      <p>Manage your restaurant ingredients and stock levels.</p>
+    </div>
+
+    <button class="add-button" (click)="openAddForm()">
+      + Add Inventory Item
+    </button>
+  </div>
+
+  <!-- Summary Cards -->
+
+  <div class="inventory-summary">
+
+    <div class="summary-card">
+      <span>Total Items</span>
+      <h2>{{ totalItems }}</h2>
+    </div>
+
+    <div class="summary-card">
+      <span>In Stock</span>
+      <h2>{{ inStockItems }}</h2>
+    </div>
+
+    <div class="summary-card">
+      <span>Low Stock</span>
+      <h2>{{ lowStockItems }}</h2>
+    </div>
+
+    <div class="summary-card">
+      <span>Out of Stock</span>
+      <h2>{{ outOfStockItems }}</h2>
+    </div>
+
+  </div>
+
+  <!-- Search and Filter -->
+
+  <div class="inventory-toolbar">
+
+    <input
+      type="text"
+      placeholder="Search inventory items..."
+      (input)="searchText = $any($event.target).value">
+
+    <select
+      (change)="selectedCategory = $any($event.target).value">
+
+      <option value="All">All Categories</option>
+      <option value="Grains">Grains</option>
+      <option value="Oil">Oil</option>
+      <option value="Dairy">Dairy</option>
+      <option value="Vegetables">Vegetables</option>
+
+    </select>
+
+  </div>
+
+  <!-- Inventory Table -->
+
+  <div class="inventory-card">
+
+    <div class="section-title">
+      <h3>Restaurant Inventory</h3>
+      <span>{{ filteredItems.length }} items found</span>
+    </div>
+
+    <div class="table-wrapper">
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>Item Name</th>
+            <th>Category</th>
+            <th>Available Quantity</th>
+            <th>Minimum Stock</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          @for (item of filteredItems; track item.id) {
+
+            <tr>
+              <td><strong>{{ item.name }}</strong></td>
+
+              <td>{{ item.category }}</td>
+
+              <td>{{ item.quantity }} {{ item.unit }}</td>
+
+              <td>{{ item.minimumStock }} {{ item.unit }}</td>
+
+              <td>
+                <span class="stock-status"
+                  [class.in-stock]="getStatus(item) === 'In Stock'"
+                  [class.low-stock]="getStatus(item) === 'Low Stock'"
+                  [class.out-stock]="getStatus(item) === 'Out of Stock'">
+
+                  {{ getStatus(item) }}
+
+                </span>
+              </td>
+<!-- 
+              <td>
+                <div class="stock-actions">
+
+                  <button (click)="addStock(item)">+</button>
+
+                  <button
+                    (click)="removeStock(item)"
+                    [disabled]="item.quantity <= 0">
+                    -
+                  </button>
+
+                </div>
+              </td> -->
+              <td class="actions">
+  <button
+    class="edit-btn"
+    (click)="openEditForm(item)"
+    title="Edit Item">
+    ✏️
+  </button>
+
+  <button
+    class="delete-btn"
+    (click)="deleteItem(item)"
+    title="Delete Item">
+    🗑️
+  </button>
+
+  <button
+    class="stock-btn"
+    (click)="addStock(item)">
+    +
+  </button>
+
+  <button
+    class="stock-btn"
+    (click)="removeStock(item)"
+    [disabled]="item.quantity <= 0">
+    -
+  </button>
+</td>
+
+            </tr>
+
+          } @empty {
+
+            <tr>
+              <td colspan="6" class="empty-state">
+                No inventory items found.
+              </td>
+            </tr>
+
+          }
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+
+    @if (showAddForm) {
+  <div class="modal-overlay" (click)="closeAddForm()">
+
+    <div class="inventory-modal" (click)="$event.stopPropagation()">
+
+      <div class="modal-header">
+        <!-- <h2>Add Inventory Item</h2> -->
+         <h2>{{ editingItemId !== null ? 'Edit Inventory Item' : 'Add Inventory Item' }}</h2>
+        <button type="button" class="close-btn" (click)="closeAddForm()">×</button>
+      </div>
+
+      <form (ngSubmit)="saveInventoryItem()">
+
+        <label>Item Name</label>
+        <input
+          type="text"
+          name="name"
+          [(ngModel)]="newItem.name"
+          placeholder="Enter item name"
+          required
+        />
+
+        <label>Category</label>
+        <select name="category" [(ngModel)]="newItem.category">
+          <option value="Grains">Grains</option>
+          <option value="Vegetables">Vegetables</option>
+          <option value="Dairy">Dairy</option>
+          <option value="Oil">Oil</option>
+          <option value="Spices">Spices</option>
+          <option value="Beverages">Beverages</option>
+          <option value="Other">Other</option>
+        </select>
+
+        <label>Available Quantity</label>
+        <input
+          type="number"
+          name="quantity"
+          [(ngModel)]="newItem.quantity"
+          min="0"
+          required
+        />
+
+        <label>Unit</label>
+        <select name="unit" [(ngModel)]="newItem.unit">
+          <option value="kg">Kilograms (kg)</option>
+          <option value="grams">Grams</option>
+          <option value="litres">Litres</option>
+          <option value="ml">Millilitres (ml)</option>
+          <option value="pieces">Pieces</option>
+          <option value="packets">Packets</option>
+        </select>
+
+        <label>Minimum Stock</label>
+        <input
+          type="number"
+          name="minimumStock"
+          [(ngModel)]="newItem.minimumStock"
+          min="0"
+          required
+        />
+
+        <div class="modal-actions">
+          <button type="button" class="cancel-btn" (click)="closeAddForm()">
+            Cancel
+          </button>
+
+          <!-- <button type="submit" class="save-btn">
+            Save Item
+          </button> -->
+          <button type="submit" class="save-btn">
+  {{ editingItemId !== null ? 'Update Item' : 'Save Item' }}
+</button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+}
+
+  </div>
+
+</div>

@@ -1,0 +1,87 @@
+
+<div class="settings-page">
+
+  <div class="settings-header">
+    <div>
+      <h1>Settings</h1>
+      <p>Manage your restaurant information and billing preferences.</p>
+    </div>
+  </div>
+
+  <!-- Restaurant Details -->
+  <section class="settings-card">
+    <h2>Restaurant Details</h2>
+    <p class="section-description">
+      These details will appear on customer bills.
+    </p>
+
+    <div class="form-group">
+      <label>Restaurant Name</label>
+      <input
+        type="text"
+        [(ngModel)]="settings.restaurantName"
+        placeholder="Enter restaurant name">
+    </div>
+
+    <div class="form-group">
+      <label>Restaurant Address</label>
+      <textarea
+        [(ngModel)]="settings.restaurantAddress"
+        placeholder="Enter restaurant address">
+      </textarea>
+    </div>
+
+    <div class="form-group">
+      <label>Contact Number</label>
+      <input
+        type="text"
+        [(ngModel)]="settings.restaurantPhone"
+        placeholder="Enter contact number">
+    </div>
+
+    <div class="form-group">
+      <label>GSTIN (Optional)</label>
+      <input
+        type="text"
+        [(ngModel)]="settings.restaurantGSTIN"
+        placeholder="Enter GSTIN">
+    </div>
+  </section>
+
+  <!-- Billing Settings -->
+  <section class="settings-card">
+    <h2>Billing Settings</h2>
+    <p class="section-description">
+      Configure tax and packaging charges for orders.
+    </p>
+
+    <div class="form-group">
+      <label>GST Rate (%)</label>
+      <input
+        type="number"
+        [(ngModel)]="settings.gstRate"
+        min="0"
+        max="100">
+    </div>
+
+    <div class="form-group">
+      <label>Packaging Charge (₹)</label>
+      <input
+        type="number"
+        [(ngModel)]="settings.packagingCharge"
+        min="0">
+      <small>Applied only to Takeaway and Delivery orders.</small>
+    </div>
+  </section>
+
+  <div class="settings-actions">
+    <button type="button" (click)="saveSettings()">
+      Save Settings
+    </button>
+
+    @if (savedMessage) {
+      <span class="success-message">{{ savedMessage }}</span>
+    }
+  </div>
+
+</div>
