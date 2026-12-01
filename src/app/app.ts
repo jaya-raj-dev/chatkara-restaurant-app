@@ -9,10 +9,11 @@ import { Settings } from './features/settings/settings';
 import { OrdersService, RestaurantOrder } from './shared/services/orders';
 import { MenuService } from './shared/services/menu';
 import { InventoryService } from './shared/services/inventory';
+import { Reports } from './features/reports/reports';
 
 @Component({
   selector: 'app-root',
-  imports: [Menu, Inventory, Orders, Settings],
+  imports: [Menu, Inventory, Orders, Settings,Reports],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
@@ -24,6 +25,7 @@ export class App implements OnInit, OnDestroy {
   showInventory = false;
   showOrders = false;
   showSettings = false;
+  showReports = false;
 
   private subscriptions = new Subscription();
 
@@ -134,6 +136,7 @@ export class App implements OnInit, OnDestroy {
   this.showMenu = false;
   this.showInventory = false;
   this.showOrders = false;
+  this.showReports = false;
 
   // Refresh dashboard data from PostgreSQL
   this.loadDashboardData();
@@ -158,6 +161,14 @@ openInventory(): void {
   this.showMenu = false;
   this.showOrders = false;
   this.showInventory = true;
+}
+
+openReports(): void {
+  this.showMenu = false;
+  this.showInventory = false;
+  this.showOrders = false;
+  this.showSettings = false;
+  this.showReports = true;
 }
 
   ngOnDestroy(): void {

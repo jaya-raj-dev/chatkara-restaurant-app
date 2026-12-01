@@ -16,7 +16,7 @@
 
     <!-- Navigation -->
     <nav class="navigation">
-      <a class="nav-item" [class.active]="!showMenu && !showInventory && !showOrders && !showSettings"
+      <a class="nav-item" [class.active]="!showMenu && !showInventory && !showOrders && !showSettings && !showReports"
         (click)="showDashboard()">
         <span>▦</span> Dashboard
       </a>
@@ -24,18 +24,18 @@
      
     
       <a class="nav-item" [class.active]="showMenu"
-        (click)="showSettings = false;showMenu = true; showInventory = false; showOrders = false">
+        (click)="showSettings = false;showMenu = true; showInventory = false; showOrders = false; showReports = false">
         <span>🍽️</span> Menu Management
       </a>
 
   
       <a class="nav-item" [class.active]="showInventory"
-        (click)="showSettings = false;showMenu = false; showInventory = true; showOrders = false">
+        (click)="showSettings = false;showMenu = false; showInventory = true; showOrders = false; showReports = false">
         <span>📦</span> Inventory
       </a>
 
       <a class="nav-item" [class.active]="showOrders"
-        (click)="showSettings = false;showMenu = false; showInventory = false; showOrders = true">
+        (click)="showSettings = false;showMenu = false; showInventory = false; showOrders = true;showReports = false">
         <span>🛒</span> Orders & Billing
       </a>
 
@@ -49,9 +49,15 @@
 
       <div class="menu-heading">ANALYTICS</div>
 
-      <a class="nav-item">
+      <!-- <a class="nav-item">
         <span>📊</span> Reports
-      </a>
+      </a> -->
+      <a class="nav-item" [class.active]="showReports" (click)= "showSettings = false;showReports = true;
+           showOrders = false;
+           showInventory = false;
+           showMenu = false;showSettings = false">
+  <span>📊</span> Reports
+</a>
 
       <!-- <a class="nav-item">
         <span>⚙️</span> Settings
@@ -59,7 +65,7 @@
       <a class="nav-item" [class.active]="showSettings" (click)="showSettings = true;
            showOrders = false;
            showInventory = false;
-           showMenu = false">
+           showMenu = false;showReports = false">
         <span>⚙️</span>
         Settings
       </a>
@@ -82,7 +88,11 @@
 
   @if (showSettings) {
   <app-settings></app-settings>
-  } @else if (showOrders) {
+  } 
+  @else if (showReports) {
+  <app-reports></app-reports>
+}
+  @else if (showOrders) {
   <app-orders></app-orders>
   } @else if (showInventory) {
   <app-inventory></app-inventory>
@@ -179,10 +189,14 @@
           <strong>Purchase Stock</strong>
         </button>
 
-        <button class="action-card" disabled>
+        <!-- <button class="action-card" disabled>
           <span>📊</span>
           <strong>View Reports</strong>
-        </button>
+        </button> -->
+        <button class="action-card" (click)="openReports()">
+  <span>📊</span>
+  <strong>View Reports</strong>
+</button>
 
       </div>
       <!-- Orders and Stock -->

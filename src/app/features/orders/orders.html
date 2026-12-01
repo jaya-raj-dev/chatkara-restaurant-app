@@ -391,6 +391,9 @@
   </div>
 
   <div class="order-actions-right">
+      <button type="button"  class="a4-print-btn" (click)="printBill(order, 'thermal')">
+    Print Thermal Bill
+  </button>
 
     <button
       type="button"
@@ -501,7 +504,7 @@
 </div>
 
   <!-- Available Menu Items -->
-  <div class="orders-container" id="order-form">
+  <!-- <div class="orders-container" id="order-form">
 
     <div class="orders-title">
       <h2>Available Menu Items</h2>
@@ -530,7 +533,85 @@
       }
 
     </div>
+  </div> -->
+ 
+
+
+<!-- Available Menu Items: Dropdown + Search -->
+<div class="orders-container menu-dropdown-container" id="order-form">
+
+  <details class="menu-dropdown">
+
+    <!-- Dropdown Header -->
+    <!-- <summary class="menu-dropdown-header">
+      <div>
+        <h2>Available Menu Items</h2>
+        <span>{{ availableMenuItems.length }} items found</span>
+      </div>
+      <span class="dropdown-arrow">▼</span>
+    </summary> -->
+    <summary class="menu-dropdown-header">
+  <div class="menu-dropdown-title">
+    <h2>Available Menu Items</h2>
+    <span class="menu-count">{{ availableMenuItems.length }} items found</span>
+
+    <span class="menu-dropdown-placeholder">
+      Select to browse or search menu items
+    </span>
   </div>
+
+  <span class="dropdown-arrow">▼</span>
+</summary>
+
+    <!-- Dropdown Content -->
+    <div class="menu-dropdown-content">
+
+      <!-- Search Box -->
+      <div class="menu-search-box">
+        <span>🔍</span>
+        <input
+          type="text"
+          [(ngModel)]="menuSearchText"
+          placeholder="Search food items..."
+        />
+      </div>
+
+      <!-- Filtered Menu Items -->
+      <div class="menu-list">
+
+        @for (item of availableMenuItems; track item.id) {
+
+          @if (!menuSearchText ||
+            item.name.toLowerCase().includes(menuSearchText.toLowerCase())) {
+
+            <div class="summary-card menu-order-card">
+              <div>
+                <h3>{{ item.name }}</h3>
+                <p>Price: ₹{{ item.price }}</p>
+              </div>
+
+              <button
+                type="button"
+                class="add-to-cart-btn"
+                (click)="addToCart(item)">
+                + Add
+              </button>
+            </div>
+
+          }
+
+        } @empty {
+          <p>No menu items available.</p>
+        }
+
+      </div>
+
+    </div>
+
+  </details>
+
+</div>
+
 
   <!-- Order Cart -->
 
@@ -655,6 +736,7 @@
   </div>
 
   <!-- Packaging Charge -->
+   @if (orderType === 'Takeaway' || orderType === 'Delivery') {
   <div class="form-group">
     <label>Packaging Charge (₹)</label>
     <input
@@ -665,6 +747,7 @@
       Applied only to Takeaway and Delivery orders.
     </small>
   </div>
+}
 
   <!-- Discount Type -->
   <div class="form-group">

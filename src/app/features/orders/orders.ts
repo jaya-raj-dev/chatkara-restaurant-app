@@ -50,6 +50,8 @@ export class Orders {
   cartItems: CartItem[] = [];
   orders: RestaurantOrder[] = [];
 
+  menuSearchText: string = '';
+
   orderType = 'Dine-in';
   customerName = '';
   customerPhone = '';
