@@ -416,64 +416,148 @@ placeOrder(): void {
     <html>
     <head>
       <title>Chatkara Bill - Order #${order.id}</title>
-      <style>
-        @page {
-          size: ${isThermal ? '80mm auto' : 'A4'};
-          margin: ${isThermal ? '4mm' : '15mm'};
-        }
+     <style>
+  @page {
+    size: ${isThermal ? '80mm auto' : 'A4'};
+    margin: ${isThermal ? '0' : '15mm'};
+  }
 
-        * { box-sizing: border-box; }
+  * {
+    box-sizing: border-box;
+  }
 
-        body {
-          font-family: Arial, sans-serif;
-          color: #222;
-          width: ${isThermal ? '72mm' : '100%'};
-          margin: 0 auto;
-          font-size: ${isThermal ? '11px' : '14px'};
-        }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    color: #222;
+  }
 
-        h1 { text-align: center; margin-bottom: 5px; }
-        .center { text-align: center; }
-        .right { text-align: right; }
-        .muted { color: #666; }
-        .line { border-top: 1px dashed #777; margin: 12px 0; }
+  body {
+    width: ${isThermal ? '65mm' : '100%'};
+    max-width: 100%;
+    margin: 0 auto;
+    font-size: ${isThermal ? '10px' : '14px'};
+  }
 
-        .details p { margin: 5px 0; }
+  h1 {
+    text-align: center;
+    margin-bottom: 5px;
+  }
 
-        table {
-          width: 100%;
-          border-collapse: collapse;
-          margin-top: 12px;
-        }
+  .center {
+    text-align: center;
+  }
 
-        th, td {
-          padding: 7px 3px;
-          border-bottom: 1px solid #ddd;
-          text-align: left;
-        }
+  .right {
+    text-align: right;
+  }
 
-        th { font-size: 0.95em; }
-        .totals { margin-top: 15px; }
-        .total-row {
-          display: flex;
-          justify-content: space-between;
-          padding: 5px 0;
-        }
+  .muted {
+    color: #666;
+  }
 
-        .grand-total {
-          font-size: 1.3em;
-          font-weight: bold;
-          border-top: 2px solid #222;
-          padding-top: 10px;
-          margin-top: 8px;
-        }
+  .line {
+    border-top: 1px dashed #777;
+    margin: 10px 0;
+  }
 
-        .footer { text-align: center; margin-top: 25px; }
+  .details p {
+    margin: 5px 0;
+  }
 
-        @media screen {
-          body { padding: 20px; }
-        }
-      </style>
+  table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    margin-top: 12px;
+  }
+
+  th, td {
+    padding: 5px 1px;
+    border-bottom: 1px solid #ddd;
+    font-size: ${isThermal ? '9px' : '14px'};
+  }
+
+  th:nth-child(1),
+  td:nth-child(1) {
+    width: 36%;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+
+  th:nth-child(2),
+  td:nth-child(2) {
+    width: 12%;
+    text-align: center;
+  }
+
+  th:nth-child(3),
+  td:nth-child(3) {
+    width: 25%;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  th:nth-child(4),
+  td:nth-child(4) {
+    width: 27%;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .totals {
+    width: 100%;
+    margin-top: 15px;
+  }
+
+  .total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    gap: 3px;
+    padding: 5px 0;
+  }
+
+  .total-row span {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .total-row strong {
+    white-space: nowrap;
+    flex-shrink: 0;
+    text-align: right;
+  }
+
+  .grand-total {
+    font-size: 1.3em;
+    font-weight: bold;
+    border-top: 2px solid #222;
+    padding-top: 10px;
+    margin-top: 8px;
+  }
+
+  .footer {
+    text-align: center;
+    margin-top: 25px;
+    width: 100%;
+  }
+
+  @media screen {
+    body {
+      padding: 10px;
+    }
+  }
+
+  @media print {
+    html, body {
+      margin: 0 auto;
+      padding: 0;
+    }
+  }
+</style>
     </head>
     <body>
       <h1>${safe(this.restaurantName)}</h1>
