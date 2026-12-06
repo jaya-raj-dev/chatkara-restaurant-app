@@ -4,6 +4,7 @@ import { MenuService, MenuItem } from '../../shared/services/menu';
 import { SettingsService } from '../../shared/services/settings';
 import { OrdersService } from '../../shared/services/orders';
 import { DatePipe } from '@angular/common';
+import QRCode from 'qrcode';
 
 interface CartItem {
   id: number;
@@ -380,7 +381,272 @@ placeOrder(): void {
 }
 
 
-  printBill(order: RestaurantOrder, layout: 'thermal' | 'a4'): void {
+//   printBill(order: RestaurantOrder, layout: 'thermal' | 'a4'): void {
+//   const printWindow = window.open('', '_blank', 'width=900,height=700');
+
+//   if (!printWindow) {
+//     alert('Please allow pop-ups to print the bill.');
+//     return;
+//   }
+
+//   const safe = (value: string | number): string =>
+//     String(value).replace(/[&<>"']/g, char => {
+//       const entities: { [key: string]: string } = {
+//         '&': '&amp;',
+//         '<': '&lt;',
+//         '>': '&gt;',
+//         '"': '&quot;',
+//         "'": '&#39;'
+//       };
+//       return entities[char];
+//     });
+
+//   const itemRows = order.items.map(item => `
+//     <tr>
+//       <td>${safe(item.name)}</td>
+//       <td class="center">${item.quantity}</td>
+//       <td class="right">₹${item.price.toFixed(2)}</td>
+//       <td class="right">₹${(item.price * item.quantity).toFixed(2)}</td>
+//     </tr>
+//   `).join('');
+
+//   const isThermal = layout === 'thermal';
+
+//   printWindow.document.write(`
+//     <!DOCTYPE html>
+//     <html>
+//     <head>
+//       <title>Chatkara Bill - Order #${order.id}</title>
+//      <style>
+//   @page {
+//     size: ${isThermal ? '80mm auto' : 'A4'};
+//     margin: ${isThermal ? '0' : '15mm'};
+//   }
+
+//   * {
+//     box-sizing: border-box;
+//   }
+
+//   html, body {
+//     margin: 0;
+//     padding: 0;
+//     font-family: Arial, sans-serif;
+//     color: #222;
+//   }
+
+//   body {
+//     width: ${isThermal ? '65mm' : '100%'};
+//     max-width: 100%;
+//     margin: 0 auto;
+//     font-size: ${isThermal ? '10px' : '14px'};
+//   }
+
+//   h1 {
+//     text-align: center;
+//     margin-bottom: 5px;
+//   }
+
+//   .center {
+//     text-align: center;
+//   }
+
+//   .right {
+//     text-align: right;
+//   }
+
+//   .muted {
+//     color: #666;
+//   }
+
+//   .line {
+//     border-top: 1px dashed #777;
+//     margin: 10px 0;
+//   }
+
+//   .details p {
+//     margin: 5px 0;
+//   }
+
+//   table {
+//     width: 100%;
+//     table-layout: fixed;
+//     border-collapse: collapse;
+//     margin-top: 12px;
+//   }
+
+//   th, td {
+//     padding: 5px 1px;
+//     border-bottom: 1px solid #ddd;
+//     font-size: ${isThermal ? '9px' : '14px'};
+//   }
+
+//   th:nth-child(1),
+//   td:nth-child(1) {
+//     width: 36%;
+//     text-align: left;
+//     overflow-wrap: anywhere;
+//   }
+
+//   th:nth-child(2),
+//   td:nth-child(2) {
+//     width: 12%;
+//     text-align: center;
+//   }
+
+//   th:nth-child(3),
+//   td:nth-child(3) {
+//     width: 25%;
+//     text-align: right;
+//     white-space: nowrap;
+//   }
+
+//   th:nth-child(4),
+//   td:nth-child(4) {
+//     width: 27%;
+//     text-align: right;
+//     white-space: nowrap;
+//   }
+
+//   .totals {
+//     width: 100%;
+//     margin-top: 15px;
+//   }
+
+//   .total-row {
+//     display: flex;
+//     justify-content: space-between;
+//     align-items: center;
+//     width: 100%;
+//     gap: 3px;
+//     padding: 5px 0;
+//   }
+
+//   .total-row span {
+//     flex: 1;
+//     min-width: 0;
+//   }
+
+//   .total-row strong {
+//     white-space: nowrap;
+//     flex-shrink: 0;
+//     text-align: right;
+//   }
+
+//   .grand-total {
+//     font-size: 1.3em;
+//     font-weight: bold;
+//     border-top: 2px solid #222;
+//     padding-top: 10px;
+//     margin-top: 8px;
+//   }
+
+//   .footer {
+//     text-align: center;
+//     margin-top: 25px;
+//     width: 100%;
+//   }
+
+//   @media screen {
+//     body {
+//       padding: 10px;
+//     }
+//   }
+
+//   @media print {
+//     html, body {
+//       margin: 0 auto;
+//       padding: 0;
+//     }
+//   }
+// </style>
+//     </head>
+//     <body>
+//       <h1>${safe(this.restaurantName)}</h1>
+//       <p class="center">${safe(this.restaurantAddress)}</p>
+//       <p class="center">Phone: ${safe(this.restaurantPhone)}</p>
+//       ${this.restaurantGSTIN ? `
+//   <p class="center">GSTIN: ${safe(this.restaurantGSTIN)}</p>
+// ` : ''}
+
+//       <div class="line"></div>
+
+//       <h2 class="center">CUSTOMER BILL</h2>
+
+//       <div class="details">
+//         <p><strong>Bill No:</strong> ${order.id}</p>
+//         <p><strong>Date:</strong> ${safe(order.date)}</p>
+//         <p><strong>Order Type:</strong> ${safe(order.orderType)}</p>
+//         ${order.tableNumber ? `<p><strong>Table:</strong> ${order.tableNumber}</p>` : ''}
+//         ${order.customerName ? `<p><strong>Customer:</strong> ${safe(order.customerName)}</p>` : ''}
+//         ${order.customerPhone ? `<p><strong>Phone:</strong> ${safe(order.customerPhone)}</p>` : ''}
+//       </div>
+
+//       <div class="line"></div>
+
+//       <table>
+//         <thead>
+//           <tr>
+//             <th>Item</th>
+//             <th>Qty</th>
+//             <th class="right">Price</th>
+//             <th class="right">Amount</th>
+//           </tr>
+//         </thead>
+//         <tbody>${itemRows}</tbody>
+//       </table>
+
+//       <div class="totals">
+//         <div class="total-row">
+//           <span>Food Subtotal</span>
+//           <strong>₹${order.subtotal.toFixed(2)}</strong>
+//         </div>
+//         <div class="total-row">
+//           <span>Discount</span>
+//           <strong>- ₹${order.discount.toFixed(2)}</strong>
+//         </div>
+//         <div class="total-row">
+//           <span>Packaging</span>
+//           <strong>₹${order.packagingCharge.toFixed(2)}</strong>
+//         </div>
+//         <div class="total-row">
+//           <span>GST (${order.gstRate}%)</span>
+//           <strong>₹${order.gstAmount.toFixed(2)}</strong>
+//         </div>
+//         <div class="total-row grand-total">
+//           <span>Grand Total</span>
+//           <strong>₹${order.total.toFixed(2)}</strong>
+//         </div>
+//         <div class="total-row">
+//           <span>Payment Method</span>
+//           <strong>${safe(order.paymentMethod)}</strong>
+//         </div>
+//       </div>
+
+//       <div class="line"></div>
+//       <div class="footer">
+//         <strong>Thank you for visiting ${safe(this.restaurantName)}!</strong>
+//         <p class="muted">Please visit again.</p>
+//       </div>
+
+//       <script>
+//         window.onload = function() {
+//           window.print();
+//         };
+//       </script>
+//     </body>
+//     </html>
+//   `);
+
+//   printWindow.document.close();
+// }
+
+
+async printBill(
+  order: RestaurantOrder,
+  layout: 'thermal' | 'a4'
+): Promise<void> {
+
+  // Open print window before awaiting QR generation.
   const printWindow = window.open('', '_blank', 'width=900,height=700');
 
   if (!printWindow) {
@@ -400,184 +666,274 @@ placeOrder(): void {
       return entities[char];
     });
 
+  const isThermal = layout === 'thermal';
+
+  // Chatkara UPI payment details
+  const upiId = 'q232949864@ybl';
+  const payeeName = 'Chatkara';
+  const amount = Number(order.total).toFixed(2);
+
+  // Generate dynamic UPI payment link.
+  const upiLink =
+    `upi://pay?pa=${encodeURIComponent(upiId)}` +
+    `&pn=${encodeURIComponent(payeeName)}` +
+    `&am=${amount}` +
+    `&cu=INR` +
+    `&tn=${encodeURIComponent('Bill Payment Order #' + order.id)}`;
+
+  let qrCodeImage: string;
+
+  try {
+    qrCodeImage = await QRCode.toDataURL(upiLink, {
+      width: 300,
+      margin: 2,
+      errorCorrectionLevel: 'M'
+    });
+  } catch (error) {
+    console.error('QR code generation failed:', error);
+    alert('Unable to generate payment QR code.');
+    printWindow.close();
+    return;
+  }
+
+  // Generate item rows.
   const itemRows = order.items.map(item => `
     <tr>
       <td>${safe(item.name)}</td>
       <td class="center">${item.quantity}</td>
-      <td class="right">₹${item.price.toFixed(2)}</td>
-      <td class="right">₹${(item.price * item.quantity).toFixed(2)}</td>
+      <td class="right">₹${Number(item.price).toFixed(2)}</td>
+      <td class="right">₹${(Number(item.price) * item.quantity).toFixed(2)}</td>
     </tr>
   `).join('');
 
-  const isThermal = layout === 'thermal';
-
+  // Write bill HTML.
   printWindow.document.write(`
     <!DOCTYPE html>
     <html>
     <head>
-      <title>Chatkara Bill - Order #${order.id}</title>
-     <style>
-  @page {
-    size: ${isThermal ? '80mm auto' : 'A4'};
-    margin: ${isThermal ? '0' : '15mm'};
-  }
+      <title>Chatkara Bill - Order #${safe(order.id)}</title>
 
-  * {
-    box-sizing: border-box;
-  }
+      <style>
+        @page {
+          size: ${isThermal ? '80mm auto' : 'A4'};
+          margin: ${isThermal ? '0' : '15mm'};
+        }
 
-  html, body {
-    margin: 0;
-    padding: 0;
-    font-family: Arial, sans-serif;
-    color: #222;
-  }
+        * {
+          box-sizing: border-box;
+        }
 
-  body {
-    width: ${isThermal ? '65mm' : '100%'};
-    max-width: 100%;
-    margin: 0 auto;
-    font-size: ${isThermal ? '10px' : '14px'};
-  }
+        html, body {
+          margin: 0;
+          padding: 0;
+          font-family: Arial, sans-serif;
+          color: #222;
+        }
 
-  h1 {
-    text-align: center;
-    margin-bottom: 5px;
-  }
+        body {
+          width: ${isThermal ? '65mm' : '100%'};
+          max-width: 100%;
+          margin: 0 auto;
+          font-size: ${isThermal ? '10px' : '14px'};
+        }
 
-  .center {
-    text-align: center;
-  }
+        h1 {
+          text-align: center;
+          margin-bottom: 5px;
+        }
 
-  .right {
-    text-align: right;
-  }
+        h2 {
+          font-size: ${isThermal ? '15px' : '20px'};
+        }
 
-  .muted {
-    color: #666;
-  }
+        p {
+          overflow-wrap: anywhere;
+        }
 
-  .line {
-    border-top: 1px dashed #777;
-    margin: 10px 0;
-  }
+        .center {
+          text-align: center;
+        }
 
-  .details p {
-    margin: 5px 0;
-  }
+        .right {
+          text-align: right;
+        }
 
-  table {
-    width: 100%;
-    table-layout: fixed;
-    border-collapse: collapse;
-    margin-top: 12px;
-  }
+        .muted {
+          color: #666;
+        }
 
-  th, td {
-    padding: 5px 1px;
-    border-bottom: 1px solid #ddd;
-    font-size: ${isThermal ? '9px' : '14px'};
-  }
+        .line {
+          border-top: 1px dashed #777;
+          margin: 10px 0;
+        }
 
-  th:nth-child(1),
-  td:nth-child(1) {
-    width: 36%;
-    text-align: left;
-    overflow-wrap: anywhere;
-  }
+        .details p {
+          margin: 5px 0;
+        }
 
-  th:nth-child(2),
-  td:nth-child(2) {
-    width: 12%;
-    text-align: center;
-  }
+        table {
+          width: 100%;
+          table-layout: fixed;
+          border-collapse: collapse;
+          margin-top: 12px;
+        }
 
-  th:nth-child(3),
-  td:nth-child(3) {
-    width: 25%;
-    text-align: right;
-    white-space: nowrap;
-  }
+        th, td {
+          padding: 5px 1px;
+          border-bottom: 1px solid #ddd;
+          font-size: ${isThermal ? '9px' : '14px'};
+          overflow-wrap: anywhere;
+        }
 
-  th:nth-child(4),
-  td:nth-child(4) {
-    width: 27%;
-    text-align: right;
-    white-space: nowrap;
-  }
+        th:nth-child(1),
+        td:nth-child(1) {
+          width: 36%;
+          text-align: left;
+        }
 
-  .totals {
-    width: 100%;
-    margin-top: 15px;
-  }
+        th:nth-child(2),
+        td:nth-child(2) {
+          width: 12%;
+          text-align: center;
+        }
 
-  .total-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    width: 100%;
-    gap: 3px;
-    padding: 5px 0;
-  }
+        th:nth-child(3),
+        td:nth-child(3) {
+          width: 25%;
+          text-align: right;
+          white-space: nowrap;
+        }
 
-  .total-row span {
-    flex: 1;
-    min-width: 0;
-  }
+        th:nth-child(4),
+        td:nth-child(4) {
+          width: 27%;
+          text-align: right;
+          white-space: nowrap;
+        }
 
-  .total-row strong {
-    white-space: nowrap;
-    flex-shrink: 0;
-    text-align: right;
-  }
+        .totals {
+          width: 100%;
+          margin-top: 15px;
+        }
 
-  .grand-total {
-    font-size: 1.3em;
-    font-weight: bold;
-    border-top: 2px solid #222;
-    padding-top: 10px;
-    margin-top: 8px;
-  }
+        .total-row {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          width: 100%;
+          gap: 3px;
+          padding: 5px 0;
+        }
 
-  .footer {
-    text-align: center;
-    margin-top: 25px;
-    width: 100%;
-  }
+        .total-row span {
+          flex: 1;
+          min-width: 0;
+        }
 
-  @media screen {
-    body {
-      padding: 10px;
-    }
-  }
+        .total-row strong {
+          white-space: nowrap;
+          flex-shrink: 0;
+          text-align: right;
+        }
 
-  @media print {
-    html, body {
-      margin: 0 auto;
-      padding: 0;
-    }
-  }
-</style>
+        .grand-total {
+          font-size: 1.3em;
+          font-weight: bold;
+          border-top: 2px solid #222;
+          padding-top: 10px;
+          margin-top: 8px;
+        }
+
+        /* UPI QR section */
+        .payment-qr {
+          text-align: center;
+          margin: 15px auto;
+          padding: 8px 0;
+          page-break-inside: avoid;
+          break-inside: avoid;
+          width: 100%;
+        }
+
+        .payment-qr .scan-title {
+          font-size: ${isThermal ? '13px' : '18px'};
+          font-weight: bold;
+          margin-bottom: 8px;
+        }
+
+        .payment-qr img {
+          width: ${isThermal ? '38mm' : '50mm'};
+          height: auto;
+          display: block;
+          margin: 8px auto;
+        }
+
+        .payment-qr p {
+          margin: 4px 0;
+          font-size: ${isThermal ? '9px' : '12px'};
+        }
+
+        .payment-qr .qr-amount {
+          font-weight: bold;
+          font-size: ${isThermal ? '12px' : '16px'};
+        }
+
+        .footer {
+          text-align: center;
+          margin-top: 20px;
+          width: 100%;
+          padding-bottom: 10px;
+        }
+
+        @media screen {
+          body {
+            padding: 10px;
+          }
+        }
+
+        @media print {
+          html, body {
+            margin: 0 auto;
+            padding: 0;
+          }
+        }
+      </style>
     </head>
+
     <body>
+
       <h1>${safe(this.restaurantName)}</h1>
+
       <p class="center">${safe(this.restaurantAddress)}</p>
       <p class="center">Phone: ${safe(this.restaurantPhone)}</p>
-      ${this.restaurantGSTIN ? `
-  <p class="center">GSTIN: ${safe(this.restaurantGSTIN)}</p>
-` : ''}
+
+      ${this.restaurantGSTIN
+        ? `<p class="center">GSTIN: ${safe(this.restaurantGSTIN)}</p>`
+        : ''
+      }
 
       <div class="line"></div>
 
       <h2 class="center">CUSTOMER BILL</h2>
 
       <div class="details">
-        <p><strong>Bill No:</strong> ${order.id}</p>
+        <p><strong>Bill No:</strong> ${safe(order.id)}</p>
         <p><strong>Date:</strong> ${safe(order.date)}</p>
         <p><strong>Order Type:</strong> ${safe(order.orderType)}</p>
-        ${order.tableNumber ? `<p><strong>Table:</strong> ${order.tableNumber}</p>` : ''}
-        ${order.customerName ? `<p><strong>Customer:</strong> ${safe(order.customerName)}</p>` : ''}
-        ${order.customerPhone ? `<p><strong>Phone:</strong> ${safe(order.customerPhone)}</p>` : ''}
+
+        ${order.tableNumber
+          ? `<p><strong>Table:</strong> ${safe(order.tableNumber)}</p>`
+          : ''
+        }
+
+        ${order.customerName
+          ? `<p><strong>Customer:</strong> ${safe(order.customerName)}</p>`
+          : ''
+        }
+
+        ${order.customerPhone
+          ? `<p><strong>Phone:</strong> ${safe(order.customerPhone)}</p>`
+          : ''
+        }
       </div>
 
       <div class="line"></div>
@@ -591,37 +947,68 @@ placeOrder(): void {
             <th class="right">Amount</th>
           </tr>
         </thead>
-        <tbody>${itemRows}</tbody>
+
+        <tbody>
+          ${itemRows}
+        </tbody>
       </table>
 
       <div class="totals">
+
         <div class="total-row">
           <span>Food Subtotal</span>
-          <strong>₹${order.subtotal.toFixed(2)}</strong>
+          <strong>₹${Number(order.subtotal).toFixed(2)}</strong>
         </div>
+
         <div class="total-row">
           <span>Discount</span>
-          <strong>- ₹${order.discount.toFixed(2)}</strong>
+          <strong>- ₹${Number(order.discount).toFixed(2)}</strong>
         </div>
+
         <div class="total-row">
           <span>Packaging</span>
-          <strong>₹${order.packagingCharge.toFixed(2)}</strong>
+          <strong>₹${Number(order.packagingCharge).toFixed(2)}</strong>
         </div>
+
         <div class="total-row">
-          <span>GST (${order.gstRate}%)</span>
-          <strong>₹${order.gstAmount.toFixed(2)}</strong>
+          <span>GST (${safe(order.gstRate)}%)</span>
+          <strong>₹${Number(order.gstAmount).toFixed(2)}</strong>
         </div>
+
         <div class="total-row grand-total">
           <span>Grand Total</span>
-          <strong>₹${order.total.toFixed(2)}</strong>
+          <strong>₹${amount}</strong>
         </div>
+
         <div class="total-row">
           <span>Payment Method</span>
           <strong>${safe(order.paymentMethod)}</strong>
         </div>
+
       </div>
 
       <div class="line"></div>
+
+      <!-- Dynamic UPI QR Code -->
+      <div class="payment-qr">
+
+        <div class="scan-title">SCAN &amp; PAY</div>
+
+        <img
+          src="${qrCodeImage}"
+          alt="Chatkara UPI Payment QR"
+        >
+
+        <p class="qr-amount">Pay ₹${amount}</p>
+
+        <p>UPI ID: ${safe(upiId)}</p>
+
+        <p>Pay to ${safe(payeeName)}</p>
+
+      </div>
+
+      <div class="line"></div>
+
       <div class="footer">
         <strong>Thank you for visiting ${safe(this.restaurantName)}!</strong>
         <p class="muted">Please visit again.</p>
@@ -629,15 +1016,18 @@ placeOrder(): void {
 
       <script>
         window.onload = function() {
+          window.focus();
           window.print();
         };
       </script>
+
     </body>
     </html>
   `);
 
   printWindow.document.close();
 }
+
 
 updateOrderStatus(order: RestaurantOrder, newStatus: OrderStatus): void {
   const previousStatus = order.status;
